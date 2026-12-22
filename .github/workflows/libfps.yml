@@ -1,0 +1,16 @@
+name: Compilar libfps
+on: [push, workflow_dispatch]
+
+jobs:
+  lib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          CC=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang
+          $CC -shared -fPIC -O2 -Wall -o libfps.so fps.c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libfps
+          path: libfps.so
